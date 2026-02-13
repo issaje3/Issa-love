@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0b16">
+  <title>❤️</title>
+  <style>
+    :root{
+      --bg1:#0b0b16; --bg2:#24103a;
+      --pink:#ff5fb0; --rose:#ff2b7a;
+      --w:rgba(255,255,255,.92);
+      --g1:rgba(255,255,255,.14); --g2:rgba(255,255,255,.08);
+      --sh: 0 22px 80px rgba(0,0,0,.58);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html,body{height:100%;margin:0;font-family:-apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Roboto,Arial;}
+    body{
+      overflow:hidden;color:var(--w);
+      background: radial-gradient(1200px 800px at 50% 20%, #3a1a62 0%, var(--bg2) 35%, var(--bg1) 85%);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .spot{
+      position:absolute; inset:-25%;
+      background:
+        radial-gradient(640px 520px at 50% 28%, rgba(255,95,176,.22) 0%, rgba(255,95,176,0) 66%),
+        radial-gradient(980px 720px at 50% 62%, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 62%),
+        radial-gradient(760px 600px at 18% 35%, rgba(255,43,122,.12) 0%, rgba(255,43,122,0) 72%),
+        radial-gradient(760px 600px at 82% 38%, rgba(255,43,122,.10) 0%, rgba(255,43,122,0) 72%);
+      filter: blur(12px);
+      animation: drift 11s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    @keyframes drift{
+      from{transform:translate3d(-1.6%,-1%,0) scale(1.02);}
+      to{transform:translate3d(1.6%,1%,0) scale(1.07);}
+    }
+
+    #hearts{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+
+    .wrap{position:relative; height:100%; display:flex; align-items:center; justify-content:center; padding:24px 18px;}
+    .card{
+      width:min(440px,92vw);
+      border-radius:28px;
+      background: linear-gradient(180deg, var(--g1), var(--g2));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--sh);
+      padding:24px 18px 18px;
+      text-align:center;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow:hidden;
+    }
+
+    .emblem{margin:10px auto 14px; width:90px; height:80px; position:relative;
+      filter: drop-shadow(0 20px 30px rgba(255,43,122,.25)); opacity:.95;}
+    .heart{
+      position:absolute; left:50%; top:50%;
+      width:46px; height:46px;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      transform: translate(-50%,-50%) rotate(45deg);
+      border-radius:11px;
+      animation: beat 1.7s ease-in-out infinite;
+    }
+    .heart:before,.heart:after{content:""; position:absolute; width:46px; height:46px; background:inherit; border-radius:50%;}
+    .heart:before{left:-23px; top:0;} .heart:after{left:0; top:-23px;}
+    @keyframes beat{
+      0%,100%{transform:translate(-50%,-50%) rotate(45deg) scale(1);}
+      42%{transform:translate(-50%,-50%) rotate(45deg) scale(1.10);}
+      70%{transform:translate(-50%,-50%) rotate(45deg) scale(1.03);}
+    }
+
+    .title{font-size: clamp(22px,5.6vw,32px); margin:0 0 10px; line-height:1.12;
+      text-shadow: 0 12px 40px rgba(0,0,0,.45);}
+    .sub{font-size:14px; opacity:.86; margin:0 0 14px; line-height:1.55;}
+
+    .btn{
+      width:100%;
+      border:0; border-radius:22px;
+      padding:18px 16px;
+      font-size:18px; font-weight:800;
+      color: rgba(255,255,255,.96);
+      background:
+        radial-gradient(120% 160% at 50% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 50%),
+        linear-gradient(135deg, rgba(255,95,176,.96), rgba(255,43,122,.96));
+      box-shadow: 0 18px 44px rgba(255,43,122,.22), 0 12px 30px rgba(0,0,0,.35);
+      cursor:pointer;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    .btn:active{transform:scale(.99);}
+
+    .msg{
+      min-height: 128px;
+      margin:14px 0 10px;
+      font-size:15px; line-height:1.7;
+      white-space: pre-wrap;
+      text-shadow: 0 12px 40px rgba(0,0,0,.40);
+      opacity:.96;
+    }
+
+    .fade{animation: fade .85s ease both;}
+    @keyframes fade{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:translateY(0);}}
+
+    .line{height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      margin:14px 0 12px; opacity:.75;}
+    .closing{font-size:14px; opacity:.86; line-height:1.6;}
+
+    @media (prefers-reduced-motion: reduce){
+      .spot,.heart{animation:none!important;}
+    }
+  </style>
+</head>
+<body>
+  <div class="spot"></div>
+  <canvas id="hearts" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="emblem" aria-hidden="true"><div class="heart"></div></div>
+
+      <h1 class="title" id="t">Marah…</h1>
+      <p class="sub" id="s">Tap once.</p>
+
+      <button class="btn" id="b" type="button">Would you be my Valentine?</button>
+
+      <div class="msg" id="m"></div>
+
+      <div class="line"></div>
+      <div class="closing">from my heart to your heart</div>
+    </div>
+  </div>
+
+  <script>
+    // iPhone-tap reliability: handle click + pointer + touch
+    const B = document.getElementById('b');
+    const T = document.getElementById('t');
+    const S = document.getElementById('s');
+    const M = document.getElementById('m');
+    const CARD = document.getElementById('card');
+
+    const stages = [
+      {
+        btn: "Yes ❤️",
+        t: "Marah… I missed you.",
+        s: "Tap again.",
+        lines: ["I promise you the world.", "I will be there for you.", "And I VOW."]
+      },
+      {
+        btn: "Yes 💍",
+        t: "Stay with me… always?",
+        s: "One more tap.",
+        lines: ["Slowly… a heart for us…"]
+      },
+      {
+        btn: "I love you ❤️",
+        t: "Our life — together.",
+        s: "Read this with your heart.",
+        lines: [
+          "We will take steps together.",
+          "We will grow together.",
+          "We will build together.",
+          "We will be there for each other.",
+          "",
+          "We will have kids. We will have a family. We will raise life — and life will begin alive.",
+          "We will travel. We will eat.",
+          "We will be sad. We will be happy.",
+          "We will cry. We will tear.",
+          "We will party.",
+          "And we will feel every second of this life… together.",
+          "",
+          "Together we stand, Marah.",
+          "I love you."
+        ]
+      }
+    ];
+
+    let step = 0, busy = false;
+
+    function fade(el){ el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
+
+    function typeLines(lines, i=0){
+      if(i===0) M.textContent = "";
+      if(i>=lines.length) return Promise.resolve();
+
+      return new Promise(resolve=>{
+        const line = lines[i];
+        const add = (line==="" ? "\n" : (M.textContent ? "\n" : "")) + line;
+        const target = M.textContent + add;
+        let j = M.textContent.length;
+
+        (function tick(){
+          j = Math.min(target.length, j + 2);
+          M.textContent = target.slice(0, j);
+          if(j < target.length) requestAnimationFrame(tick);
+          else setTimeout(resolve, 260);
+        })();
+      }).then(()=>typeLines(lines, i+1));
+    }
+
+    async function advance(){
+      if(busy) return;
+      busy = true;
+
+      if(step < stages.length){
+        const x = stages[step];
+        T.textContent = x.t;
+        S.textContent = x.s;
+        B.textContent = x.btn;
+
+        fade(T); fade(S); fade(B); fade(M);
+        await typeLines(x.lines);
+        step++;
+      } else {
+        burst(18);
+      }
+
+      busy = false;
+    }
+
+    // Bind multiple event types (some iOS contexts swallow "click")
+    function bindTap(el){
+      const handler = (e)=>{ e.preventDefault(); advance(); };
+      el.addEventListener('click', handler, {passive:false});
+      el.addEventListener('pointerup', handler, {passive:false});
+      el.addEventListener('touchend', handler, {passive:false});
+    }
+    bindTap(B);
+
+    // also allow tapping the card (but still "one-button feel")
+    CARD.addEventListener('click', (e)=>{
+      if(e.target.closest('button')) return;
+      advance();
+    }, {passive:true});
+
+    // Hearts canvas
+    const canvas = document.getElementById('hearts');
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let w,h,dpr;
+    const hearts = [];
+    const rand = (a,b)=> a + Math.random()*(b-a);
+
+    function resize(){
+      dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      w = canvas.clientWidth = window.innerWidth;
+      h = canvas.clientHeight = window.innerHeight;
+      canvas.width  = Math.floor(w*dpr);
+      canvas.height = Math.floor(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener('resize', resize, {passive:true});
+    resize();
+
+    function path(x,y,s){
+      ctx.beginPath();
+      ctx.moveTo(x, y + s/4);
+      ctx.bezierCurveTo(x, y, x - s/2, y, x - s/2, y + s/4);
+      ctx.bezierCurveTo(x - s/2, y + s/2, x, y + s*0.75, x, y + s);
+      ctx.bezierCurveTo(x, y + s*0.75, x + s/2, y + s/2, x + s/2, y + s/4);
+      ctx.bezierCurveTo(x + s/2, y, x, y, x, y + s/4);
+      ctx.closePath();
+    }
+
+    function addHeart(x,y,big){
+      const s = big ? rand(14,22) : rand(10,16);
+      hearts.push({
+        x,y, s,
+        vx: rand(-0.22,0.22),
+        vy: rand(-1.35,-0.7),
+        life:0, ttl: rand(130,210),
+        rot: rand(-0.6,0.6),
+        vr: rand(-0.010,0.010),
+        a: rand(0.65,0.95),
+        hue: rand(330,360)
+      });
+    }
+
+    function burst(n){
+      const cx=w/2, cy=h*0.52;
+      for(let i=0;i<n;i++) addHeart(cx+rand(-40,40), cy+rand(-10,20), i%3===0);
+    }
+
+    setTimeout(()=>burst(10), 650);
+
+    function loop(){
+      ctx.clearRect(0,0,w,h);
+
+      for(let i=hearts.length-1;i>=0;i--){
+        const p = hearts[i];
+        p.life++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+
+        const t = p.life / p.ttl;
+        const a = p.a * (t < 0.78 ? 1 : (1 - (t-0.78)/0.22));
+        if(p.life > p.ttl || p.y < -70){ hearts.splice(i,1); continue; }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.translate(-p.x, -p.y);
+
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = `hsla(${p.hue}, 90%, 65%, ${a*0.35})`;
+        ctx.fillStyle = `hsla(${p.hue}, 90%, 65%, ${a})`;
+
+        path(p.x, p.y, p.s);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
